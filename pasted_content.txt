@@ -1,0 +1,315 @@
+# Build EcoBeach — Two-Interface Recycling Web Prototype
+
+Act as a senior full-stack developer, IoT engineer, and computer vision engineer. I want you to transform my existing **EcoBeach** project into a functional web prototype based on the architecture below.
+
+**IMPORTANT: Do not just explain the architecture or give me example code. Inspect my existing project, modify the actual files, implement the functionality, and make the application work.**
+
+## 1. Project architecture
+
+Build ONE website with TWO separate interfaces connected to the same backend.
+
+### Interface A — Machine Dashboard (PC)
+
+This interface runs on the computer/Raspberry Pi connected to the recycling machine and camera.
+
+Create a dedicated route:
+
+`/machine`
+
+The machine dashboard must have the following states:
+
+**State 1: Idle**
+- Display the EcoBeach logo and branding.
+- Display a large QR code in the center of the screen.
+- Display a message: "Scan to Start Recycling".
+- Generate a unique QR code linked to a new recycling session.
+- Display machine status: "Waiting for User".
+- Automatically expire and regenerate QR sessions when necessary.
+
+**State 2: User Connected**
+- When a user scans the QR code using their phone and successfully connects, update the machine screen immediately.
+- Display the user's name or username.
+- Display "User Connected — Ready to Recycle".
+- Activate the camera only after the user has successfully connected.
+- Display a clear scanning indicator.
+
+**State 3: Recycling Active**
+- Activate the USB camera connected to the machine.
+- Process the camera feed using OpenCV.
+- Use the YOLO model to detect PET bottles.
+- Display a live camera preview with detection bounding boxes and confidence scores.
+- Count each accepted bottle only once.
+- Prevent the same bottle from being counted repeatedly across consecutive frames.
+- Display a live bottle counter.
+- Display points earned during the session.
+- Update these values in real time without refreshing the page.
+- Show a Finish Recycling button.
+
+**State 4: Session Finished**
+- Stop the camera and YOLO detection process.
+- Calculate the final number of accepted bottles and earned points.
+- Save the completed session in Firebase Firestore.
+- Send the final session results to the user's phone.
+- Return the machine dashboard to Idle and generate a new QR code.
+
+### Interface B — User Dashboard (Phone)
+
+Create or adapt the existing mobile interface.
+
+The existing EcoBeach UI is important. Preserve its branding, design, colors, components, and existing functionality wherever possible. Do not replace the entire interface with a generic dashboard.
+
+The user interface must include:
+
+**Authentication**
+- Firebase Authentication.
+- Registration and login.
+- User profile.
+- User's total accumulated points.
+
+**Recycling**
+- QR scanning using the phone camera.
+- Connect the authenticated user to the machine session represented by the QR code.
+- Display connection status.
+- Display recycling session status.
+- Show a live bottle counter.
+- Show a live points counter.
+- Receive real-time updates from the machine.
+- Display the final result after the machine session ends.
+
+**Rewards**
+- Display the user's total rewards balance.
+- Maintain a history of recycling sessions.
+- Display bottles recycled and points earned per session.
+- Keep points accumulated across different sessions.
+
+The user's phone must update automatically while recycling. No manual refresh should be required.
+
+## 2. Backend architecture
+
+Use the following technologies:
+
+- Python Flask — backend and API.
+- Flask-SocketIO — real-time communication.
+- OpenCV — camera access and image processing.
+- YOLO — PET bottle detection.
+- Firebase Authentication — user authentication.
+- Firebase Firestore — users, sessions, points, and history.
+- HTML, CSS, and JavaScript — frontend, adapting the existing codebase.
+
+Use the existing Firebase project and configuration wherever possible.
+
+## 3. QR code and connection workflow
+
+Implement this complete workflow:
+
+1. The machine generates a unique recycling session ID.
+2. The backend creates a session with status `waiting`.
+3. The machine displays a QR code containing a URL to the EcoBeach website with a secure session identifier.
+4. The user scans the QR code with their phone.
+5. The phone opens the EcoBeach website.
+6. If the user is not authenticated, they must log in first.
+7. The authenticated user joins the corresponding machine session.
+8. The backend validates the session and associates it with the user.
+9. The machine receives an instant Socket.IO notification.
+10. The machine changes from Waiting to Connected.
+11. The camera and YOLO detection process start.
+12. Detection results are sent to both interfaces in real time.
+13. When the user finishes, the machine stops detection.
+14. The backend calculates and saves the results.
+15. The phone displays the final points and updated rewards balance.
+
+Use secure, expiring session tokens. Do not expose Firebase private credentials or allow users to modify their own points directly.
+
+## 4. YOLO and camera implementation
+
+Implement a proper server-side camera-processing system.
+
+Requirements:
+- Camera accessed through OpenCV on the machine's backend.
+- YOLO performs detection on incoming camera frames.
+- Only accepted PET bottle detections should increase the bottle counter.
+- Use tracking or another deduplication mechanism to avoid counting the same bottle repeatedly.
+- Make confidence threshold configurable.
+- Make the points-per-bottle value configurable.
+- Avoid starting multiple camera-processing threads for the same machine.
+- Release the camera correctly when the session finishes or an error occurs.
+- Stream the camera preview to the machine dashboard.
+
+IMPORTANT:
+A generic pretrained YOLO model may detect a bottle without knowing whether it is PET plastic. Do not falsely claim that every detected bottle is PET. Inspect the available model and configure the accepted classes accordingly. If a PET-specific trained model is missing, make the model path configurable and clearly document what is needed to achieve reliable PET classification.
+
+## 5. Real-time communication
+
+Use Flask-SocketIO to communicate between the backend and both interfaces.
+
+Implement events for:
+
+- Machine registration and status.
+- QR session creation.
+- User joining a session.
+- User connection confirmation.
+- Recycling started.
+- Bottle detected.
+- Bottle count updated.
+- Points updated.
+- Session finished.
+- Session expired.
+- Camera or detection errors.
+
+Use session-specific Socket.IO rooms so updates only reach the relevant machine and connected user.
+
+The machine and phone should always display synchronized session information.
+
+## 6. Firestore data structure
+
+Implement a clean and scalable data structure.
+
+Suggested structure:
+
+**users**
+- uid
+- username
+- email
+- totalPoints
+- totalBottles
+- createdAt
+
+**sessions**
+- sessionId
+- machineId
+- userId
+- status
+- bottlesCount
+- pointsEarned
+- startedAt
+- finishedAt
+
+**machines**
+- machineId
+- status
+- currentSessionId
+- lastSeen
+
+**transactions**
+- transactionId
+- userId
+- sessionId
+- points
+- bottlesCount
+- createdAt
+
+Use Firestore transactions or equivalent atomic operations when updating balances to avoid duplicate point awards.
+
+Implement appropriate Firestore security rules.
+
+## 7. User interface and visual design
+
+Create a professional, modern EcoBeach experience.
+
+**Machine dashboard:**
+- Designed for a large PC monitor.
+- Large QR code.
+- Clear session status.
+- Prominent bottle and points counters.
+- Live camera preview.
+- Easy-to-read typography.
+- Clear finish button.
+- EcoBeach branding.
+
+**Phone dashboard:**
+- Responsive mobile-first design.
+- Preserve the existing EcoBeach interface.
+- Smooth transitions between idle, connected, active, and completed states.
+- Attractive bottle and points counters.
+- Clear recycling progress.
+- Professional rewards dashboard.
+
+Keep the two interfaces visually consistent.
+
+## 8. Project structure and code quality
+
+Before making changes:
+
+1. Inspect every important file in my existing project.
+2. Identify the existing frontend structure.
+3. Identify existing Firebase configuration and authentication logic.
+4. Identify the current Flask application and YOLO implementation.
+5. Reuse working code instead of unnecessarily replacing it.
+6. Identify missing dependencies and configuration.
+
+Organize the project logically. Separate:
+- Flask application and routes.
+- Socket.IO events.
+- Camera management.
+- YOLO detection.
+- Firebase integration.
+- QR session management.
+- Frontend machine dashboard.
+- Frontend mobile dashboard.
+
+Use environment variables for secrets and configurable values.
+
+Create or update:
+- `requirements.txt`
+- `.env.example`
+- Firebase security rules
+- README.md
+- Any required frontend configuration files.
+
+Never put private service account credentials in frontend JavaScript or commit them to Git.
+
+## 9. Configuration
+
+Make the following configurable:
+
+- Firebase project configuration.
+- Firebase service account path.
+- YOLO model path.
+- Camera device index.
+- YOLO confidence threshold.
+- Points per accepted bottle.
+- QR session expiration time.
+- Machine ID.
+- Website base URL.
+
+The QR code must use an address accessible from the user's phone, not `localhost`. Make the base URL configurable for local network and deployed environments.
+
+## 10. Testing and final delivery
+
+After implementation:
+
+1. Check for Python syntax errors.
+2. Check all imports and dependencies.
+3. Verify that Flask starts correctly.
+4. Verify that both website interfaces load.
+5. Verify QR generation and session creation.
+6. Verify user authentication and session joining.
+7. Verify Socket.IO communication.
+8. Verify camera activation only after a successful connection.
+9. Verify bottle counting and duplicate prevention.
+10. Verify points calculation and Firestore persistence.
+11. Verify session completion and return to Idle.
+
+If hardware, Firebase credentials, or a trained YOLO model are unavailable, implement the integration properly and provide a clearly labelled development/testing mode. Never pretend that hardware detection or Firebase persistence has been successfully tested when it has not.
+
+At the end, provide:
+- A list of files created or modified.
+- Installation commands.
+- Environment configuration instructions.
+- How to start the application.
+- How to access the machine interface.
+- How to access the phone interface.
+- How to test the complete recycling workflow.
+- Any remaining hardware or model requirements.
+
+**FINAL OBJECTIVE**
+
+I want one working EcoBeach website with two synchronized interfaces:
+
+PC → Displays QR code, activates the camera, detects PET bottles using YOLO, counts bottles, and calculates points.
+
+Phone → Authenticates the user, connects to the machine, displays live recycling progress, and receives the final rewards.
+
+Both interfaces must communicate through the same Flask backend, Flask-SocketIO, and Firebase infrastructure.
+
+Build the actual implementation, not just a demonstration of the proposed architecture.

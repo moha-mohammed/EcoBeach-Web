@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<!--suppress HtmlFormInputWithoutLabel -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#0077B6"/>
+<title>EcoBeach DZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   ECOBEACH DZ — MOBILE APP
+   ══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --blue:#0077B6;--blue2:#0099CC;--blue3:#00B4D8;--bluedark:#005f99;
+  --green:#2ECC71;--greendark:#27AE60;--greenlight:#E8F8F0;
+  --yellow:#F4D03F;--yellowlight:#FEF9E7;
+  --red:#E74C3C;--orange:#E67E22;
+  --dark:#1A2535;--dark2:#2C3E50;--mid:#637282;--light:#F0F4F8;--white:#fff;
+  --border:rgba(0,0,0,0.08);
+  --card-shadow:0 4px 24px rgba(0,119,182,0.10);
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --nav-h:68px;--header-h:60px;
+  --r:16px;--r-sm:10px;--r-lg:24px;
+  --tr:0.25s cubic-bezier(.4,0,.2,1);
+}
+
+html,body{
+  height:100%;width:100%;overflow:hidden;
+  font-family:var(--font-body);
+  background:#0a1628;
+  color:var(--dark2);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── PHONE SHELL ── */
+.phone-shell{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 30% 20%,#0d2847 0%,#0a1628 60%,#060e1a 100%);
+  overflow:hidden;
+}
+.phone-shell::before{
+  content:'';position:absolute;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(0,153,204,0.12) 0%,transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.phone-shell::after{
+  content:'';position:absolute;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(46,204,113,0.08) 0%,transparent 70%);
+  bottom:-80px;left:-80px;pointer-events:none;
+}
+
+.phone{
+  position:relative;
+  width:min(390px,100vw);
+  height:min(844px,100dvh);
+  background:var(--light);
+  border-radius:min(40px,4vw);
+  overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,0.8),0 0 0 1px rgba(255,255,255,0.06) inset;
+  display:flex;flex-direction:column;
+}
+
+/* ── STATUS BAR ── */
+.status-bar{
+  height:44px;background:var(--dark);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;flex-shrink:0;
+}
+.status-time{font-family:var(--font-display);font-size:.82rem;font-weight:700;color:white;}
+.status-icons{display:flex;align-items:center;gap:6px;color:white;font-size:.7rem;}
+
+/* ── SCREENS CONTAINER ── */
+.screens{
+  flex:1;overflow:hidden;position:relative;
+}
+.screen{
+  position:absolute;inset:0;
+  overflow-y:auto;overflow-x:hidden;
+  background:var(--light);
+  transform:translateX(100%);
+  transition:transform .38s cubic-bezier(.4,0,.2,1);
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none;}
+.screen.active{transform:translateX(0);}
+.screen.prev{transform:translateX(-30%);}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  height:var(--nav-h);background:var(--white);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 8px 8px;
+  flex-shrink:0;
+  box-shadow:0 -4px 20px rgba(0,0,0,0.06);
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  gap:3px;padding:8px 4px;
+  border:none;background:none;cursor:pointer;
+  border-radius:12px;transition:var(--tr);
+  position:relative;
+}
+.nav-btn .nav-icon{
+  font-size:1.3rem;transition:var(--tr);
+  filter:grayscale(1) opacity(0.45);
+}
+.nav-btn .nav-label{
+  font-family:var(--font-display);font-size:.56rem;font-weight:600;
+  color:var(--mid);transition:var(--tr);letter-spacing:.03em;
+}
+.nav-btn.active .nav-icon{filter:none;transform:scale(1.1);}
+.nav-btn.active .nav-label{color:var(--blue);}
+.nav-btn.active::after{
+  content:'';position:absolute;top:2px;
+  width:24px;height:3px;
+  background:var(--blue);border-radius:2px;
+}
+.nav-btn-center{
+  flex:0 0 64px;
+}
+.nav-center-btn{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue2),var(--blue));
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+  box-shadow:0 6px 24px rgba(0,119,182,0.45);
+  transition:var(--tr);margin-bottom:4px;
+}
+.nav-center-btn:active{transform:scale(.93);}
+
+/* ══════════════════════════════════════
+   SCREEN: AUTH
+   ══════════════════════════════════════ */
+.auth-screen{
+  background:linear-gradient(160deg,#003d66 0%,#005f99 40%,#0099CC 100%);
+  min-height:100%;display:flex;flex-direction:column;
+}
+.auth-hero{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:40px 32px 24px;
+  position:relative;overflow:hidden;
+}
+.auth-hero::before{
+  content:'';position:absolute;
+  width:280px;height:280px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+  top:-80px;right:-60px;
+}
+.auth-hero::after{
+  content:'🌊';position:absolute;
+  font-size:8rem;opacity:.07;
+  bottom:-20px;left:-20px;
+}
+.auth-logo-wrap{
+  width:80px;height:80px;border-radius:24px;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.4rem;margin-bottom:20px;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 8px 32px rgba(0,0,0,.2);
+}
+.auth-title{
+  font-family:var(--font-display);
+  font-size:2rem;font-weight:800;color:white;
+  text-align:center;line-height:1.15;margin-bottom:10px;
+}
+.auth-title span{color:var(--yellow);}
+.auth-sub{
+  font-size:.88rem;color:rgba(255,255,255,.72);
+  text-align:center;line-height:1.6;max-width:260px;
+}
+
+.auth-card{
+  background:white;
+  border-radius:32px 32px 0 0;
+  padding:32px 24px 40px;
+  min-height:340px;
+}
+.auth-tabs{
+  display:flex;background:var(--light);
+  border-radius:12px;padding:4px;margin-bottom:28px;
+}
+.auth-tab{
+  flex:1;padding:10px;border:none;background:none;
+  font-family:var(--font-display);font-weight:700;font-size:.82rem;
+  color:var(--mid);border-radius:8px;cursor:pointer;transition:var(--tr);
+}
+.auth-tab.active{background:white;color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:.75rem;font-weight:600;color:var(--dark2);margin-bottom:6px;display:block;}
+.form-input{
+  width:100%;padding:14px 16px;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-family:var(--font-body);font-size:.92rem;color:var(--dark);
+  background:var(--light);outline:none;
+  transition:border-color var(--tr),box-shadow var(--tr);
+}
+.form-input:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(0,119,182,.12);}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:15px;border:none;border-radius:50px;
+  font-family:var(--font-display);font-weight:700;font-size:.92rem;
+  cursor:pointer;transition:var(--tr);
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue2),var(--blue));
+  color:white;box-shadow:0 6px 24px rgba(0,119,182,.35);
+}
+.btn-primary:active{transform:scale(.97);}
+.btn-outline{
+  background:transparent;color:var(--blue);
+  border:2px solid var(--blue);margin-top:12px;
+}
+.auth-divider{
+  display:flex;align-items:center;gap:12px;
+  margin:16px 0;color:var(--mid);font-size:.78rem;
+}
+.auth-divider::before,.auth-divider::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+.social-auth{display:flex;gap:12px;}
+.social-btn-auth{
+  flex:1;padding:12px;border:1.5px solid var(--border);
+  border-radius:var(--r-sm);background:white;
+  font-size:1.2rem;cursor:pointer;transition:var(--tr);
+}
+.social-btn-auth:active{transform:scale(.95);}
+
+/* ══════════════════════════════════════
+   SCREEN: DASHBOARD
+   ══════════════════════════════════════ */
+.dash-header{
+  background:linear-gradient(135deg,#003d66,var(--blue));
+  padding:20px 20px 32px;
+  position:relative;overflow:hidden;
+}
+.dash-header::before{
+  content:'';position:absolute;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.06);
+  top:-60px;right:-40px;
+}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.dash-greeting{color:rgba(255,255,255,.75);font-size:.78rem;font-weight:500;}
+.dash-name{font-family:var(--font-display);color:white;font-size:1.1rem;font-weight:700;}
+.dash-notif{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:none;
+  color:white;font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.dash-notif-dot{
+  position:absolute;top:8px;right:8px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--red);border:2px solid #005f99;
+}
+
+.points-card{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--r-lg);
+  padding:20px 22px;
+}
+.points-label{color:rgba(255,255,255,.7);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+.points-value{
+  font-family:var(--font-display);
+  font-size:2.8rem;font-weight:800;color:var(--yellow);
+  line-height:1;margin-bottom:6px;
+}
+.points-sub{color:rgba(255,255,255,.65);font-size:.78rem;}
+.points-row{display:flex;align-items:flex-end;justify-content:space-between;}
+.points-badge{
+  background:rgba(46,204,113,.2);border:1px solid rgba(46,204,113,.3);
+  color:var(--green);font-size:.72rem;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+}
+
+/* Level bar */
+.level-bar{margin-top:14px;}
+.level-info{display:flex;justify-content:space-between;margin-bottom:6px;}
+.level-name{color:rgba(255,255,255,.8);font-size:.75rem;font-weight:600;}
+.level-pts{color:rgba(255,255,255,.55);font-size:.72rem;}
+.level-track{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;}
+.level-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--yellow));border-radius:3px;width:68%;animation:levelAnim 1.2s ease-out;}
+@keyframes levelAnim{from{width:0}to{width:68%}}
+
+.dash-body{padding:20px;}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;
+}
+.section-title-sm{font-family:var(--font-display);font-size:.88rem;font-weight:700;color:var(--dark);}
+.section-link{font-size:.75rem;color:var(--blue);font-weight:600;}
+
+/* Quick actions */
+.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;}
+.quick-card{
+  background:white;border-radius:var(--r);padding:16px;
+  border:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;
+  box-shadow:var(--card-shadow);
+  cursor:pointer;transition:var(--tr);
+  position:relative;overflow:hidden;
+}
+.quick-card:active{transform:scale(.97);}
+.quick-card-icon{font-size:1.6rem;}
+.quick-card-label{font-family:var(--font-display);font-weight:700;font-size:.82rem;color:var(--dark);}
+.quick-card-sub{font-size:.72rem;color:var(--mid);}
+.quick-card-arrow{position:absolute;bottom:12px;right:12px;color:var(--mid);font-size:.8rem;}
+.quick-card-scan{
+  background:linear-gradient(135deg,var(--blue2),var(--blue));
+  border-color:transparent;
+}
+.quick-card-scan .quick-card-label,.quick-card-scan .quick-card-sub{color:white;}
+.quick-card-scan .quick-card-arrow{color:rgba(255,255,255,.6);}
+
+/* History items */
+.hist-item{
+  display:flex;align-items:center;gap:12px;
+  background:white;border-radius:var(--r);padding:14px;
+  margin-bottom:10px;border:1px solid var(--border);
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.hist-icon{
+  width:42px;height:42px;border-radius:12px;
+  background:var(--greenlight);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  flex-shrink:0;
+}
+.hist-info{flex:1;}
+.hist-place{font-family:var(--font-display);font-weight:700;font-size:.82rem;color:var(--dark);}
+.hist-detail{font-size:.72rem;color:var(--mid);margin-top:2px;}
+.hist-pts{
+  font-family:var(--font-display);font-weight:800;
+  font-size:.9rem;color:var(--green);
+}
+
+/* Badges */
+.badges-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.badges-row::-webkit-scrollbar{display:none;}
+.badge-chip{
+  flex-shrink:0;
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:10px 14px;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.badge-emoji{font-size:1.2rem;}
+.badge-info{}
+.badge-name{font-family:var(--font-display);font-weight:700;font-size:.72rem;color:var(--dark);}
+.badge-prog{font-size:.65rem;color:var(--mid);}
+.badge-locked{opacity:.45;}
+
+/* ══════════════════════════════════════
+   SCREEN: SCANNER
+   ══════════════════════════════════════ */
+.scanner-screen{background:var(--dark);min-height:100%;display:flex;flex-direction:column;}
+.scanner-header{
+  padding:20px 20px 16px;
+  display:flex;align-items:center;gap:14px;
+}
+.back-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:none;
+  color:white;font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.scanner-title{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:white;}
+.scanner-viewport{
+  flex:1;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:#000;
+  overflow:hidden;
+}
+.scanner-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#0a1628 0%,#0d2040 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.scanner-frame{
+  width:220px;height:220px;position:relative;
+}
+.scanner-corner{
+  position:absolute;width:28px;height:28px;
+  border-color:var(--blue3);border-style:solid;
+}
+.sc-tl{top:0;left:0;border-width:3px 0 0 3px;border-radius:6px 0 0 0;}
+.sc-tr{top:0;right:0;border-width:3px 3px 0 0;border-radius:0 6px 0 0;}
+.sc-bl{bottom:0;left:0;border-width:0 0 3px 3px;border-radius:0 0 0 6px;}
+.sc-br{bottom:0;right:0;border-width:0 3px 3px 0;border-radius:0 0 6px 0;}
+.scanner-line{
+  position:absolute;left:12px;right:12px;
+  height:2px;background:linear-gradient(90deg,transparent,var(--blue3),transparent);
+  animation:scanLine 2.2s ease-in-out infinite;
+  box-shadow:0 0 12px var(--blue3);
+}
+@keyframes scanLine{0%,100%{top:12px;opacity:.6}50%{top:196px;opacity:1}}
+.scanner-hint{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.7));
+  padding:40px 24px 20px;text-align:center;
+}
+.scanner-hint p{color:rgba(255,255,255,.8);font-size:.82rem;line-height:1.5;}
+
+.scanner-bottom{
+  background:var(--dark);padding:20px 24px;
+}
+.scanner-machine-found{display:none;}
+.scanner-machine-found.show{display:block;}
+.machine-found-card{
+  background:rgba(46,204,113,.1);
+  border:1px solid rgba(46,204,113,.3);
+  border-radius:var(--r);padding:16px;
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:14px;
+}
+.machine-found-icon{font-size:1.6rem;}
+.machine-found-name{font-family:var(--font-display);font-weight:700;font-size:.88rem;color:var(--green);}
+.machine-found-loc{font-size:.75rem;color:rgba(255,255,255,.6);}
+
+/* ══════════════════════════════════════
+   SCREEN: RECYCLING
+   ══════════════════════════════════════ */
+.recycle-header{
+  background:linear-gradient(135deg,#1a5c38,var(--greendark));
+  padding:20px 20px 24px;
+}
+.recycle-machine-info{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+}
+.recycle-machine-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.recycle-machine-name{font-family:var(--font-display);font-weight:700;color:white;font-size:.95rem;}
+.recycle-machine-loc{color:rgba(255,255,255,.65);font-size:.75rem;}
+
+.session-pts-card{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--r-lg);padding:20px;
+  text-align:center;
+}
+.session-pts-label{color:rgba(255,255,255,.7);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;}
+.session-pts-val{
+  font-family:var(--font-display);font-size:3rem;font-weight:800;
+  color:var(--yellow);line-height:1;
+  animation:ptsPop .3s ease-out;
+}
+@keyframes ptsPop{from{transform:scale(1.3)}to{transform:scale(1)}}
+.session-pts-sub{color:rgba(255,255,255,.6);font-size:.78rem;margin-top:4px;}
+
+.recycle-body{padding:20px;}
+.counters-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.counter-card{
+  background:white;border-radius:var(--r);
+  border:1px solid var(--border);padding:16px;
+  text-align:center;box-shadow:var(--card-shadow);
+}
+.counter-emoji{font-size:2rem;display:block;margin-bottom:8px;}
+.counter-type{font-size:.72rem;font-weight:600;color:var(--mid);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.counter-num{
+  font-family:var(--font-display);font-size:2.4rem;font-weight:800;color:var(--dark);
+}
+.counter-pts{font-size:.72rem;color:var(--green);font-weight:600;margin-top:4px;}
+.counter-btns{display:flex;gap:8px;justify-content:center;margin-top:10px;}
+.counter-btn{
+  width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;
+  font-size:1.1rem;font-weight:700;transition:var(--tr);
+  display:flex;align-items:center;justify-content:center;
+}
+.counter-btn-minus{background:var(--light);color:var(--mid);}
+.counter-btn-plus{background:var(--blue);color:white;}
+.counter-btn:active{transform:scale(.9);}
+
+.status-strip{
+  background:var(--greenlight);border:1px solid rgba(46,204,113,.25);
+  border-radius:var(--r-sm);padding:12px 16px;
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:20px;font-size:.82rem;color:var(--greendark);font-weight:600;
+}
+.status-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--green);
+  animation:statusPulse 1.5s ease-in-out infinite;
+  flex-shrink:0;
+}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,.5)}50%{box-shadow:0 0 0 6px rgba(46,204,113,0)}}
+
+.btn-done{
+  width:100%;padding:17px;
+  background:linear-gradient(135deg,var(--green),var(--greendark));
+  color:white;border:none;border-radius:50px;
+  font-family:var(--font-display);font-weight:800;font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 8px 28px rgba(46,204,113,.4);
+  transition:var(--tr);
+}
+.btn-done:active{transform:scale(.97);}
+
+/* Confirmation overlay */
+.confirm-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1a5c38,var(--greendark));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:10;opacity:0;pointer-events:none;
+  transition:opacity .4s ease;padding:32px;
+}
+.confirm-overlay.show{opacity:1;pointer-events:all;}
+.confirm-emoji{font-size:5rem;margin-bottom:16px;animation:confirmBounce .6s ease-out;}
+@keyframes confirmBounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.confirm-title{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:white;text-align:center;margin-bottom:8px;}
+.confirm-pts{font-family:var(--font-display);font-size:3rem;font-weight:800;color:var(--yellow);margin-bottom:4px;}
+.confirm-sub{color:rgba(255,255,255,.75);font-size:.88rem;text-align:center;margin-bottom:32px;}
+
+/* ══════════════════════════════════════
+   SCREEN: REWARDS
+   ══════════════════════════════════════ */
+.rewards-header{
+  background:linear-gradient(135deg,#3d2000,var(--orange));
+  padding:20px 20px 24px;
+}
+.rewards-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.rewards-title{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:white;}
+.balance-chip{
+  background:rgba(244,208,63,.2);border:1px solid rgba(244,208,63,.3);
+  color:var(--yellow);font-family:var(--font-display);
+  font-size:.78rem;font-weight:700;
+  padding:5px 14px;border-radius:20px;
+}
+.reward-cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.reward-cats::-webkit-scrollbar{display:none;}
+.cat-pill{
+  flex-shrink:0;padding:7px 16px;border-radius:20px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.8);font-size:.75rem;font-weight:600;
+  cursor:pointer;transition:var(--tr);white-space:nowrap;
+}
+.cat-pill.active{background:white;color:var(--orange);}
+
+.rewards-body{padding:16px;}
+.reward-card{
+  background:white;border-radius:var(--r-lg);
+  border:1px solid var(--border);
+  padding:16px;margin-bottom:12px;
+  box-shadow:var(--card-shadow);
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;transition:var(--tr);
+}
+.reward-card:active{transform:scale(.98);}
+.reward-brand{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--light);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  flex-shrink:0;
+}
+.reward-info{flex:1;}
+.reward-name{font-family:var(--font-display);font-weight:700;font-size:.88rem;color:var(--dark);margin-bottom:3px;}
+.reward-desc{font-size:.72rem;color:var(--mid);line-height:1.4;}
+.reward-right{text-align:right;}
+.reward-cost{
+  font-family:var(--font-display);font-weight:800;
+  font-size:.9rem;color:var(--orange);
+}
+.reward-cost-label{font-size:.62rem;color:var(--mid);}
+.reward-available{
+  display:inline-block;background:var(--greenlight);
+  color:var(--greendark);font-size:.62rem;font-weight:700;
+  padding:2px 8px;border-radius:20px;margin-top:4px;
+}
+.reward-locked{
+  display:inline-block;background:var(--light);
+  color:var(--mid);font-size:.62rem;font-weight:700;
+  padding:2px 8px;border-radius:20px;margin-top:4px;
+}
+
+/* Redeem modal */
+.modal-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:20;display:flex;align-items:flex-end;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal-sheet{
+  width:100%;background:white;
+  border-radius:28px 28px 0 0;
+  padding:24px;
+  transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+.modal-overlay.show .modal-sheet{transform:none;}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px;}
+.modal-title{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--dark);margin-bottom:4px;}
+.modal-sub{font-size:.82rem;color:var(--mid);margin-bottom:20px;}
+.coupon-preview{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  border-radius:var(--r-lg);padding:24px;text-align:center;margin-bottom:20px;
+}
+.coupon-code{
+  font-family:var(--font-display);font-size:1.8rem;font-weight:800;
+  color:white;letter-spacing:.12em;margin-bottom:6px;
+}
+.coupon-valid{color:rgba(255,255,255,.7);font-size:.75rem;}
+
+/* ══════════════════════════════════════
+   SCREEN: HISTORY
+   ══════════════════════════════════════ */
+.history-header{
+  background:white;border-bottom:1px solid var(--border);
+  padding:20px 20px 16px;
+  position:sticky;top:0;z-index:5;
+}
+.history-title{font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--dark);margin-bottom:12px;}
+
+.stats-row{display:flex;gap:10px;margin-bottom:16px;}
+.stat-mini{
+  flex:1;background:var(--light);border-radius:var(--r-sm);
+  padding:12px 10px;text-align:center;border:1px solid var(--border);
+}
+.stat-mini-val{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--dark);}
+.stat-mini-label{font-size:.62rem;color:var(--mid);margin-top:2px;}
+.stat-mini-green .stat-mini-val{color:var(--green);}
+.stat-mini-blue .stat-mini-val{color:var(--blue);}
+
+.history-body{padding:16px;}
+.history-date-group{margin-bottom:20px;}
+.history-date-label{
+  font-family:var(--font-display);font-size:.72rem;font-weight:700;
+  color:var(--mid);text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:10px;
+}
+.history-entry{
+  background:white;border-radius:var(--r);
+  border:1px solid var(--border);padding:14px;
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.03);
+}
+.entry-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  flex-shrink:0;
+}
+.entry-icon-recycle{background:var(--greenlight);}
+.entry-icon-redeem{background:var(--yellowlight);}
+.entry-info{flex:1;}
+.entry-title{font-family:var(--font-display);font-weight:700;font-size:.82rem;color:var(--dark);}
+.entry-meta{font-size:.7rem;color:var(--mid);margin-top:2px;}
+.entry-pts-pos{font-family:var(--font-display);font-weight:800;font-size:.9rem;color:var(--green);}
+.entry-pts-neg{font-family:var(--font-display);font-weight:800;font-size:.9rem;color:var(--orange);}
+
+/* ══════════════════════════════════════
+   SCREEN: MAP
+   ══════════════════════════════════════ */
+.map-screen{background:var(--light);min-height:100%;display:flex;flex-direction:column;}
+.map-header{
+  background:white;padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:10;
+}
+.map-title{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--dark);}
+.map-subtitle{font-size:.72rem;color:var(--mid);}
+
+.map-placeholder{
+  height:280px;
+  background:linear-gradient(160deg,#0d2040 0%,#1a3a60 40%,#0d4080 100%);
+  position:relative;overflow:hidden;flex-shrink:0;
+}
+.map-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.map-road-h{position:absolute;height:2px;background:rgba(255,255,255,.1);left:0;right:0;}
+.map-road-v{position:absolute;width:2px;background:rgba(255,255,255,.1);top:0;bottom:0;}
+.map-pin{
+  position:absolute;
+  display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;
+  transform:translate(-50%,-100%);
+  animation:pinDrop .4s ease-out;
+}
+@keyframes pinDrop{from{transform:translate(-50%,-130%);opacity:0}to{transform:translate(-50%,-100%);opacity:1}}
+.map-pin-bubble{
+  background:var(--blue);color:white;
+  font-size:.7rem;font-weight:700;
+  padding:5px 10px;border-radius:8px;
+  white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,119,182,.5);
+}
+.map-pin-bubble.active{background:var(--green);}
+.map-pin-bubble.inactive{background:var(--mid);}
+.map-pin::after{
+  content:'▼';color:inherit;font-size:.5rem;margin-top:-4px;
+  color:var(--blue);
+}
+.map-pin.active-pin::after{color:var(--green);}
+.map-user-dot{
+  position:absolute;width:14px;height:14px;border-radius:50%;
+  background:var(--yellow);
+  border:3px solid white;
+  box-shadow:0 0 0 6px rgba(244,208,63,.2);
+  transform:translate(-50%,-50%);
+}
+.map-overlay-btn{
+  position:absolute;bottom:12px;right:12px;
+  background:white;border:none;border-radius:50%;
+  width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+
+.machines-list{padding:16px;flex:1;}
+.machine-card{
+  background:white;border-radius:var(--r);
+  border:1px solid var(--border);padding:16px;
+  margin-bottom:10px;box-shadow:var(--card-shadow);
+  cursor:pointer;transition:var(--tr);
+}
+.machine-card:active{transform:scale(.98);}
+.machine-card-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.machine-card-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--light);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.machine-card-name{font-family:var(--font-display);font-weight:700;font-size:.88rem;color:var(--dark);}
+.machine-card-loc{font-size:.72rem;color:var(--mid);margin-top:2px;}
+.machine-status{
+  font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;
+}
+.status-active{background:var(--greenlight);color:var(--greendark);}
+.status-inactive{background:var(--light);color:var(--mid);}
+.status-busy{background:var(--yellowlight);color:#b8860b;}
+.machine-card-bottom{display:flex;align-items:center;justify-content:space-between;}
+.machine-dist{font-size:.75rem;color:var(--mid);}
+.machine-btn{
+  padding:7px 16px;background:var(--blue);color:white;
+  border:none;border-radius:20px;font-size:.72rem;font-weight:700;cursor:pointer;
+}
+
+/* ══════════════════════════════════════
+   SCREEN: PROFILE
+   ══════════════════════════════════════ */
+.profile-header{
+  background:linear-gradient(135deg,var(--dark),var(--dark2));
+  padding:20px 20px 32px;
+}
+.profile-info{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.profile-avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--blue3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;border:3px solid rgba(255,255,255,.2);
+}
+.profile-name{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:white;}
+.profile-email{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:2px;}
+.profile-wilaya{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);
+  font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:6px;
+}
+.profile-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.profile-stat{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-sm);padding:12px 8px;text-align:center;
+}
+.profile-stat-val{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--yellow);}
+.profile-stat-label{font-size:.62rem;color:rgba(255,255,255,.55);margin-top:2px;}
+
+.profile-body{padding:16px;}
+.settings-group{margin-bottom:20px;}
+.settings-group-title{
+  font-family:var(--font-display);font-size:.72rem;font-weight:700;
+  color:var(--mid);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:8px;padding:0 4px;
+}
+.settings-item{
+  background:white;border:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;cursor:pointer;transition:var(--tr);
+}
+.settings-item:first-child{border-radius:var(--r) var(--r) 0 0;}
+.settings-item:last-child{border-radius:0 0 var(--r) var(--r);}
+.settings-item:not(:last-child){border-bottom:none;}
+.settings-item:only-child{border-radius:var(--r);}
+.settings-item:active{background:var(--light);}
+.settings-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--light);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  flex-shrink:0;
+}
+.settings-label{flex:1;font-size:.88rem;font-weight:500;color:var(--dark);}
+.settings-arrow{color:var(--mid);font-size:.75rem;}
+.settings-toggle{
+  width:44px;height:24px;border-radius:12px;
+  background:var(--green);position:relative;cursor:pointer;
+  border:none;transition:var(--tr);flex-shrink:0;
+}
+.settings-toggle::after{
+  content:'';position:absolute;
+  width:18px;height:18px;border-radius:50%;background:white;
+  top:3px;right:3px;transition:var(--tr);
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.settings-toggle.off{background:var(--mid);}
+.settings-toggle.off::after{right:auto;left:3px;}
+.settings-item-danger .settings-label{color:var(--red);}
+.settings-item-danger .settings-icon{background:#fdecea;}
+
+/* ══════════════════════════════════════
+   TOAST
+   ══════════════════════════════════════ */
+.toast{
+  position:absolute;bottom:80px;left:16px;right:16px;
+  background:var(--dark);color:white;
+  padding:14px 18px;border-radius:var(--r);
+  font-size:.85rem;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+  z-index:100;
+  transform:translateY(20px);opacity:0;
+  transition:transform .3s,opacity .3s;
+  pointer-events:none;
+}
+.toast.show{transform:none;opacity:1;}
+.toast-icon{font-size:1.1rem;}
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade-up{animation:fadeUp .4s ease-out both;}
+.delay-1{animation-delay:.08s}
+.delay-2{animation-delay:.16s}
+.delay-3{animation-delay:.24s}
+.delay-4{animation-delay:.32s}
+</style>
+</head>
+<body>
+<div class="phone-shell">
+<div class="phone">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="status-time" id="statusTime">09:41</span>
+    <div class="status-icons">
+      <span>▲▲▲</span>
+      <span>WiFi</span>
+      <span>🔋</span>
+    </div>
+  </div>
+
+  <!-- SCREENS -->
+  <div class="screens" id="screens">
+
+    <!-- ══ SCREEN: AUTH ══ -->
+    <div class="screen active" id="screen-auth">
+      <div class="auth-screen">
+        <div class="auth-hero">
+          <div class="auth-logo-wrap">♻️</div>
+          <h1 class="auth-title">EcoBeach <span>DZ</span></h1>
+          <p class="auth-sub">Recyclez sur les plages algériennes et gagnez des récompenses</p>
+        </div>
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchAuthTab('login',this)">Connexion</button>
+            <button class="auth-tab" onclick="switchAuthTab('register',this)">Inscription</button>
+          </div>
+          <div id="auth-login">
+            <div class="form-group">
+              <label class="form-label">Email ou téléphone</label>
+              <input class="form-input" type="text" placeholder="exemple@email.com"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mot de passe</label>
+              <input class="form-input" type="password" placeholder="••••••••"/>
+            </div>
+            <button class="btn btn-primary" onclick="doLogin()">Se connecter →</button>
+            <div class="auth-divider">ou continuer avec</div>
+            <div class="social-auth">
+              <button class="social-btn-auth">🇬 Google</button>
+              <button class="social-btn-auth">📘 Facebook</button>
+            </div>
+          </div>
+          <div id="auth-register" style="display:none">
+            <div class="form-group">
+              <label class="form-label">Nom complet</label>
+              <input class="form-input" type="text" placeholder="Votre nom"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" type="email" placeholder="email@exemple.com"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Téléphone</label>
+              <input class="form-input" type="tel" placeholder="+213 ..."/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Wilaya</label>
+              <select class="form-input">
+                <option>Oran</option><option>Alger</option><option>Annaba</option>
+                <option>Tipaza</option><option>Mostaganem</option><option>Béjaïa</option><option>Skikda</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="doLogin()">Créer mon compte →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN: DASHBOARD ══ -->
+    <div class="screen" id="screen-dash">
+      <div class="dash-header">
+        <div class="dash-top">
+          <div>
+            <div class="dash-greeting">Bonjour 👋</div>
+            <div class="dash-name">Visiteur EcoBeach</div>
+          </div>
+          <button class="dash-notif" onclick="showToast('🔔 1 nouvelle récompense disponible !')">
+            🔔<div class="dash-notif-dot"></div>
+          </button>
+        </div>
+        <div class="points-card fade-up">
+          <div class="points-label">Mes points</div>
+          <div class="points-row">
+            <div>
+              <div class="points-value" id="dashPoints">350</div>
+              <div class="points-sub">Points disponibles</div>
+            </div>
+            <div class="points-badge">+40 cette semaine</div>
+          </div>
+          <div class="level-bar">
+            <div class="level-info">
+              <span class="level-name">🌿 Éco-Actif</span>
+              <span class="level-pts">350 / 500 pts → Éco-Champion</span>
+            </div>
+            <div class="level-track"><div class="level-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <div class="quick-actions fade-up delay-1">
+          <div class="quick-card quick-card-scan" onclick="goTo('scanner')">
+            <div class="quick-card-icon">📷</div>
+            <div class="quick-card-label">Scanner QR</div>
+            <div class="quick-card-sub">Recycler maintenant</div>
+            <div class="quick-card-arrow">→</div>
+          </div>
+          <div class="quick-card" onclick="goTo('rewards')">
+            <div class="quick-card-icon">🎁</div>
+            <div class="quick-card-label">Récompenses</div>
+            <div class="quick-card-sub">8 disponibles</div>
+            <div class="quick-card-arrow">→</div>
+          </div>
+          <div class="quick-card" onclick="goTo('map')">
+            <div class="quick-card-icon">📍</div>
+            <div class="quick-card-label">Machines</div>
+            <div class="quick-card-sub">3 près de vous</div>
+            <div class="quick-card-arrow">→</div>
+          </div>
+          <div class="quick-card" onclick="goTo('history')">
+            <div class="quick-card-icon">📊</div>
+            <div class="quick-card-label">Historique</div>
+            <div class="quick-card-sub">47 recyclages</div>
+            <div class="quick-card-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="section-head fade-up delay-2">
+          <span class="section-title-sm">🏅 Mes badges</span>
+          <span class="section-link">Voir tout</span>
+        </div>
+        <div class="badges-row fade-up delay-2">
+          <div class="badge-chip">
+            <div class="badge-emoji">🌊</div>
+            <div class="badge-info">
+              <div class="badge-name">Gardien de la mer</div>
+              <div class="badge-prog">100 bouteilles ✓</div>
+            </div>
+          </div>
+          <div class="badge-chip">
+            <div class="badge-emoji">⚡</div>
+            <div class="badge-info">
+              <div class="badge-name">Série × 7 jours</div>
+              <div class="badge-prog">Actif !</div>
+            </div>
+          </div>
+          <div class="badge-chip badge-locked">
+            <div class="badge-emoji">🏆</div>
+            <div class="badge-info">
+              <div class="badge-name">Éco-Champion</div>
+              <div class="badge-prog">500 pts requis</div>
+            </div>
+          </div>
+          <div class="badge-chip badge-locked">
+            <div class="badge-emoji">💎</div>
+            <div class="badge-info">
+              <div class="badge-name">Légende Verte</div>
+              <div class="badge-prog">1000 pts requis</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head fade-up delay-3" style="margin-top:20px">
+          <span class="section-title-sm">⏱ Derniers recyclages</span>
+          <span class="section-link" onclick="goTo('history')">Voir tout</span>
+        </div>
+        <div class="fade-up delay-3">
+          <div class="hist-item">
+            <div class="hist-icon">♻️</div>
+            <div class="hist-info">
+              <div class="hist-place">Plage d'Ain El Turk</div>
+              <div class="hist-detail">5 bouteilles · 2 canettes · Hier</div>
+            </div>
+            <div class="hist-pts">+31 pts</div>
+          </div>
+          <div class="hist-item">
+            <div class="hist-icon">♻️</div>
+            <div class="hist-info">
+              <div class="hist-place">Plage des Andalouses</div>
+              <div class="hist-detail">3 bouteilles · Lundi</div>
+            </div>
+            <div class="hist-pts">+15 pts</div>
+          </div>
+          <div class="hist-item">
+            <div class="hist-icon">🎁</div>
+            <div class="hist-info">
+              <div class="hist-place">Coupon Snack Brise</div>
+              <div class="hist-detail">Échangé · Dimanche</div>
+            </div>
+            <div class="hist-pts" style="color:var(--orange)">-80 pts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN: SCANNER ══ -->
+    <div class="screen" id="screen-scanner">
+      <div class="scanner-screen">
+        <div class="scanner-header">
+          <button class="back-btn" onclick="goBack()">←</button>
+          <div class="scanner-title">Scanner la machine</div>
+        </div>
+        <div class="scanner-viewport">
+          <div class="scanner-bg">
+            <div class="scanner-frame">
+              <div class="scanner-corner sc-tl"></div>
+              <div class="scanner-corner sc-tr"></div>
+              <div class="scanner-corner sc-bl"></div>
+              <div class="scanner-corner sc-br"></div>
+              <div class="scanner-line"></div>
+            </div>
+          </div>
+          <div class="scanner-hint">
+            <p>Pointez votre caméra vers le QR Code sur la machine EcoBeach</p>
+          </div>
+        </div>
+        <div class="scanner-bottom">
+          <div class="scanner-machine-found" id="machineFound">
+            <div class="machine-found-card">
+              <div class="machine-found-icon">🤖</div>
+              <div>
+                <div class="machine-found-name">✅ Machine #EB-012</div>
+                <div class="machine-found-loc">📍 Plage d'Ain El Turk, Oran</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="goTo('recycling')">
+              Commencer le recyclage →
+            </button>
+          </div>
+          <div id="scanDefault">
+            <button class="btn btn-outline" style="border-color:rgba(255,255,255,.3);color:white;margin-bottom:10px;" onclick="simulateScan()">
+              📷 Simuler un scan QR
+            </button>
+            <p style="color:rgba(255,255,255,.4);font-size:.72rem;text-align:center;">Démo — en production, la caméra s'active automatiquement</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN: RECYCLING ══ -->
+    <div class="screen" id="screen-recycling">
+      <div style="position:relative;">
+        <div class="recycle-header">
+          <div class="recycle-machine-info">
+            <button class="back-btn" onclick="goBack()" style="background:rgba(255,255,255,.15);">←</button>
+            <div>
+              <div class="recycle-machine-name">Machine #EB-012</div>
+              <div class="recycle-machine-loc">📍 Plage d'Ain El Turk · Active</div>
+            </div>
+          </div>
+          <div class="session-pts-card">
+            <div class="session-pts-label">Points de cette session</div>
+            <div class="points-row" style="justify-content:center;margin-bottom:4px;">
+              <div class="session-pts-val" id="sessionPts">0</div>
+            </div>
+            <div class="session-pts-sub">pts gagnés · 5 pts/bouteille · 3 pts/canette</div>
+          </div>
+        </div>
+        <div class="recycle-body">
+          <div class="status-strip">
+            <div class="status-dot"></div>
+            Machine connectée — Porte ouverte, insérez vos déchets
+          </div>
+          <div class="counters-grid">
+            <div class="counter-card">
+              <span class="counter-emoji">🧴</span>
+              <div class="counter-type">Bouteilles PET</div>
+              <div class="counter-num" id="bottleCount">0</div>
+              <div class="counter-pts" id="bottlePts">+0 pts</div>
+              <div class="counter-btns">
+                <button class="counter-btn counter-btn-minus" onclick="updateCount('bottle',-1)">−</button>
+                <button class="counter-btn counter-btn-plus" onclick="updateCount('bottle',1)">+</button>
+              </div>
+            </div>
+            <div class="counter-card">
+              <span class="counter-emoji">🥫</span>
+              <div class="counter-type">Canettes métal</div>
+              <div class="counter-num" id="canCount">0</div>
+              <div class="counter-pts" id="canPts">+0 pts</div>
+              <div class="counter-btns">
+                <button class="counter-btn counter-btn-minus" onclick="updateCount('can',-1)">−</button>
+                <button class="counter-btn counter-btn-plus" onclick="updateCount('can',1)">+</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn-done" id="btnDone" onclick="finishRecycling()" disabled style="opacity:.5;">
+            ✅ Terminé — Valider le recyclage
+          </button>
+        </div>
+        <!-- Confirm overlay -->
+        <div class="confirm-overlay" id="confirmOverlay">
+          <div class="confirm-emoji">🎉</div>
+          <div class="confirm-title">Excellent !</div>
+          <div class="confirm-pts" id="confirmPts">+0 pts</div>
+          <div class="confirm-sub">Points crédités sur votre compte instantanément !</div>
+          <button class="btn btn-primary" style="width:100%;max-width:280px;" onclick="afterConfirm()">
+            Super, retour au tableau de bord
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN: REWARDS ══ -->
+    <div class="screen" id="screen-rewards">
+      <div class="rewards-header">
+        <div class="rewards-top">
+          <div class="rewards-title">🎁 Récompenses</div>
+          <div class="balance-chip">💰 <span id="rewardBalance">350</span> pts</div>
+        </div>
+        <div class="reward-cats">
+          <div class="cat-pill active" onclick="filterRewards('all',this)">Tout voir</div>
+          <div class="cat-pill" onclick="filterRewards('food',this)">🍔 Snacks</div>
+          <div class="cat-pill" onclick="filterRewards('shop',this)">🛍️ Shopping</div>
+          <div class="cat-pill" onclick="filterRewards('tel',this)">📱 Télécom</div>
+          <div class="cat-pill" onclick="filterRewards('eco',this)">🌱 Écologie</div>
+        </div>
+      </div>
+      <div class="rewards-body" id="rewardsList"></div>
+
+      <!-- Redeem Modal -->
+      <div class="modal-overlay" id="redeemModal">
+        <div class="modal-sheet">
+          <div class="modal-handle"></div>
+          <div class="modal-title" id="modalTitle">Coupon Snack Brise</div>
+          <div class="modal-sub" id="modalSub">Confirmer l'échange de 80 points ?</div>
+          <div class="coupon-preview">
+            <div class="coupon-code" id="couponCode">ECO-7X4K</div>
+            <div class="coupon-valid">Valable 30 jours · Présentez ce code au partenaire</div>
+          </div>
+          <button class="btn btn-primary" onclick="confirmRedeem()">✅ Confirmer l'échange</button>
+          <button class="btn btn-outline" onclick="closeModal()" style="margin-top:10px;">Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN: HISTORY ══ -->
+    <div class="screen" id="screen-history">
+      <div class="history-header">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <button class="back-btn" onclick="goBack()" style="background:var(--light);color:var(--dark);border:1px solid var(--border);">←</button>
+          <div class="history-title">📊 Mon historique</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-mini stat-mini-green">
+            <div class="stat-mini-val">247</div>
+            <div class="stat-mini-label">Bouteilles</div>
+          </div>
+          <div class="stat-mini stat-mini-blue">
+            <div class="stat-mini-val">1 240</div>
+            <div class="stat-mini-label">Pts gagnés</div>
+          </div>
+          <div class="stat-mini">
+            <div class="stat-mini-val">4.9 kg</div>
+            <div class="stat-mini-label">Plastique recyclé</div>
+          </div>
+        </div>
+      </div>
+      <div class="history-body">
+        <div class="history-date-group">
+          <div class="history-date-label">Aujourd'hui</div>
+          <div class="history-entry">
+            <div class="entry-icon entry-icon-recycle">♻️</div>
+            <div class="entry-info">
+              <div class="entry-title">Plage Ain El Turk</div>
+              <div class="entry-meta">5 bouteilles · 2 canettes · 14:30</div>
+            </div>
+            <div class="entry-pts-pos">+31 pts</div>
+          </div>
+        </div>
+        <div class="history-date-group">
+          <div class="history-date-label">Hier — 24 juin</div>
+          <div class="history-entry">
+            <div class="entry-icon entry-icon-redeem">🎁</div>
+            <div class="entry-info">
+              <div class="entry-title">Coupon Snack Brise</div>
+              <div class="entry-meta">Échangé · 11:15</div>
+            </div>
+            <div class="entry-pts-neg">−80 pts</div>
+          </div>
+          <div class="history-entry">
+            <div class="entry-icon entry-icon-recycle">♻️</div>
+            <div class="entry-info">
+              <div class="entry-title">Plage des Andalouses</div>
+              <div class="entry-meta">3 bouteilles · 09:45</div>
+            </div>
+            <div class="entry-pts-pos">+15 pts</div>
+          </div>
+        </div>
+        <div class="history-date-group">
+          <div class="history-date-label">22 juin</div>
+          <div class="history-entry">
+            <div class="entry-icon entry-icon-recycle">♻️</div>
+            <div class="entry-info">
+              <div class="entry-title">Plage Madagh</div>
+              <div class="entry-meta">8 bouteilles · 4 canettes · 16:00</div>
+            </div>
+            <div class="entry-pts-pos">+52 pts</div>
+          </div>
+          <div class="history-entry">
+            <div class="entry-icon entry-icon-redeem">🎁</div>
+            <div class="entry-info">
+              <div class="entry-title">Recharge Djezzy 200 DA</div>
+              <div class="entry-meta">Échangé · 16:45</div>
+            </div>
+            <div class="entry-pts-neg">−120 pts</div>
+          </div>
+        </div>
+        <div class="history-date-group">
+          <div class="history-date-label">20 juin</div>
+          <div class="history-entry">
+            <div class="entry-icon entry-icon-recycle">♻️</div>
+            <div class="entry-info">
+              <div class="entry-title">Plage d'Ain El Turk</div>
+              <div class="entry-meta">12 bouteilles · 18:00</div>
+            </div>
+            <div class="entry-pts-pos">+60 pts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN: MAP ══ -->
+    <div class="screen" id="screen-map">
+      <div class="map-screen">
+        <div class="map-header">
+          <div>
+            <div class="map-title">📍 Machines EcoBeach</div>
+            <div class="map-subtitle">3 machines actives près de vous</div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <div class="map-grid"></div>
+          <div class="map-road-h" style="top:35%"></div>
+          <div class="map-road-h" style="top:65%"></div>
+          <div class="map-road-v" style="left:30%"></div>
+          <div class="map-road-v" style="left:65%"></div>
+
+          <!-- Pins -->
+          <div class="map-pin active-pin" style="top:38%;left:28%" onclick="highlightMachine(0)">
+            <div class="map-pin-bubble active">EB-012 ✓</div>
+          </div>
+          <div class="map-pin active-pin" style="top:55%;left:60%" onclick="highlightMachine(1)">
+            <div class="map-pin-bubble active">EB-017 ✓</div>
+          </div>
+          <div class="map-pin" style="top:25%;left:58%" onclick="highlightMachine(2)">
+            <div class="map-pin-bubble inactive">EB-009 ⏸</div>
+          </div>
+
+          <!-- User -->
+          <div class="map-user-dot" style="top:52%;left:40%"></div>
+          <button class="map-overlay-btn">📍</button>
+        </div>
+
+        <div class="machines-list">
+          <div class="machine-card" id="mcard-0">
+            <div class="machine-card-top">
+              <div class="machine-card-icon">🤖</div>
+              <div style="flex:1">
+                <div class="machine-card-name">Machine #EB-012</div>
+                <div class="machine-card-loc">📍 Plage d'Ain El Turk</div>
+              </div>
+              <span class="machine-status status-active">● Active</span>
+            </div>
+            <div class="machine-card-bottom">
+              <span class="machine-dist">📏 0.3 km · Capacité 78%</span>
+              <button class="machine-btn" onclick="goTo('scanner')">Scanner →</button>
+            </div>
+          </div>
+          <div class="machine-card" id="mcard-1">
+            <div class="machine-card-top">
+              <div class="machine-card-icon">🤖</div>
+              <div style="flex:1">
+                <div class="machine-card-name">Machine #EB-017</div>
+                <div class="machine-card-loc">📍 Plage des Andalouses</div>
+              </div>
+              <span class="machine-status status-busy">● Occupée</span>
+            </div>
+            <div class="machine-card-bottom">
+              <span class="machine-dist">📏 1.2 km · Capacité 45%</span>
+              <button class="machine-btn" onclick="showToast('Machine occupée, réessayez dans 2 min')">Attendre</button>
+            </div>
+          </div>
+          <div class="machine-card" id="mcard-2">
+            <div class="machine-card-top">
+              <div class="machine-card-icon">🤖</div>
+              <div style="flex:1">
+                <div class="machine-card-name">Machine #EB-009</div>
+                <div class="machine-card-loc">📍 Plage Madagh</div>
+              </div>
+              <span class="machine-status status-inactive">● Hors service</span>
+            </div>
+            <div class="machine-card-bottom">
+              <span class="machine-dist">📏 3.8 km · En maintenance</span>
+              <button class="machine-btn" style="background:var(--mid);" onclick="showToast('⚠️ Signalement envoyé, merci !')">Signaler</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN: PROFILE ══ -->
+    <div class="screen" id="screen-profile">
+      <div class="profile-header">
+        <div class="profile-info">
+          <div class="profile-avatar">👤</div>
+          <div>
+            <div class="profile-name">Visiteur EcoBeach</div>
+            <div class="profile-email">visiteur@ecobeach.test</div>
+            <div class="profile-wilaya">📍 Oran</div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <div class="profile-stat-val">350</div>
+            <div class="profile-stat-label">Points</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-val">247</div>
+            <div class="profile-stat-label">Bouteilles</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-val">Actif × 7</div>
+            <div class="profile-stat-label">Série jours</div>
+          </div>
+        </div>
+      </div>
+      <div class="profile-body">
+        <div class="settings-group">
+          <div class="settings-group-title">Compte</div>
+          <div class="settings-item" onclick="showToast('Modifier le profil')">
+            <div class="settings-icon">👤</div>
+            <div class="settings-label">Informations personnelles</div>
+            <div class="settings-arrow">›</div>
+          </div>
+          <div class="settings-item" onclick="showToast('Modifier le mot de passe')">
+            <div class="settings-icon">🔒</div>
+            <div class="settings-label">Mot de passe</div>
+            <div class="settings-arrow">›</div>
+          </div>
+          <div class="settings-item" onclick="showToast('Wilaya modifiée : Oran')">
+            <div class="settings-icon">📍</div>
+            <div class="settings-label">Ma wilaya — Oran</div>
+            <div class="settings-arrow">›</div>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">Préférences</div>
+          <div class="settings-item">
+            <div class="settings-icon">🔔</div>
+            <div class="settings-label">Notifications</div>
+            <button class="settings-toggle" onclick="this.classList.toggle('off')"></button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-icon">🌙</div>
+            <div class="settings-label">Mode sombre</div>
+            <button class="settings-toggle off" onclick="this.classList.toggle('off')"></button>
+          </div>
+          <div class="settings-item" onclick="showToast('Langue changée : العربية')">
+            <div class="settings-icon">🌐</div>
+            <div class="settings-label">Langue — Français</div>
+            <div class="settings-arrow">›</div>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">Support</div>
+          <div class="settings-item" onclick="showToast('📧 support@ecobeachdz.dz')">
+            <div class="settings-icon">💬</div>
+            <div class="settings-label">Contacter le support</div>
+            <div class="settings-arrow">›</div>
+          </div>
+          <div class="settings-item" onclick="showToast('FAQ ouverte')">
+            <div class="settings-icon">❓</div>
+            <div class="settings-label">FAQ & Aide</div>
+            <div class="settings-arrow">›</div>
+          </div>
+          <div class="settings-item" onclick="showToast('Version 1.0.0 — EcoBeach DZ')">
+            <div class="settings-icon">ℹ️</div>
+            <div class="settings-label">À propos · v1.0.0</div>
+            <div class="settings-arrow">›</div>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">Compte</div>
+          <div class="settings-item" onclick="doLogout()">
+            <div class="settings-icon">🚪</div>
+            <div class="settings-label">Se déconnecter</div>
+            <div class="settings-arrow">›</div>
+          </div>
+          <div class="settings-item settings-item-danger" onclick="showToast('⚠️ Suppression annulée pour la démo')">
+            <div class="settings-icon" style="background:#fdecea;">🗑️</div>
+            <div class="settings-label">Supprimer mon compte</div>
+            <div class="settings-arrow">›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottomNav" style="display:none;">
+    <button class="nav-btn active" id="nav-dash" onclick="goTo('dash')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Accueil</span>
+    </button>
+    <button class="nav-btn" id="nav-history" onclick="goTo('history')">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Historique</span>
+    </button>
+    <div class="nav-btn-center">
+      <button class="nav-center-btn" onclick="goTo('scanner')">📷</button>
+    </div>
+    <button class="nav-btn" id="nav-rewards" onclick="goTo('rewards')">
+      <span class="nav-icon">🎁</span>
+      <span class="nav-label">Récompenses</span>
+    </button>
+    <button class="nav-btn" id="nav-profile" onclick="goTo('profile')">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Profil</span>
+    </button>
+  </nav>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon">ℹ️</span>
+    <span id="toastMsg">Message</span>
+  </div>
+
+</div><!-- /phone -->
+</div><!-- /phone-shell -->
+
+<script>
+// ════════════════════════════════════
+//   ECOBEACH DZ — APP LOGIC
+// ════════════════════════════════════
+
+let currentScreen = 'auth';
+let prevScreen = null;
+let bottles = 0, cans = 0;
+let userPoints = 350;
+let toastTimer = null;
+
+const NAV_SCREENS = ['dash','history','rewards','profile'];
+
+// ── NAVIGATION ──
+function goTo(screenId) {
+  const prev = document.getElementById('screen-' + currentScreen);
+  const next = document.getElementById('screen-' + screenId);
+  if (!next || screenId === currentScreen) return;
+
+  prev?.classList.remove('active');
+  prev?.classList.add('prev');
+
+  next.classList.add('active');
+  next.classList.remove('prev');
+
+  setTimeout(() => prev?.classList.remove('prev'), 400);
+
+  prevScreen = currentScreen;
+  currentScreen = screenId;
+
+  // Nav bar
+  const nav = document.getElementById('bottomNav');
+  nav.style.display = NAV_SCREENS.includes(screenId) ? 'flex' : 'none';
+
+  // Active nav btn
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.getElementById('nav-' + screenId);
+  if (activeBtn) activeBtn.classList.add('active');
+}
+
+function goBack() {
+  if (prevScreen) goTo(prevScreen);
+  else goTo('dash');
+}
+
+// ── AUTH ──
+function switchAuthTab(tab, btn) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('auth-login').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('auth-register').style.display = tab === 'register' ? 'block' : 'none';
+}
+
+function doLogin() {
+  showToast('✅ Connexion réussie ! Bienvenue Karim');
+  setTimeout(() => {
+    document.getElementById('bottomNav').style.display = 'flex';
+    goTo('dash');
+  }, 600);
+}
+
+function doLogout() {
+  document.getElementById('bottomNav').style.display = 'none';
+  goTo('auth');
+  showToast('👋 À bientôt !');
+}
+
+// ── SCANNER ──
+function simulateScan() {
+  const btn = document.getElementById('scanDefault');
+  btn.innerHTML = '<p style="color:rgba(255,255,255,.6);font-size:.82rem;text-align:center;padding:8px 0;">🔍 Scan en cours...</p>';
+  setTimeout(() => {
+    document.getElementById('machineFound').classList.add('show');
+    document.getElementById('scanDefault').style.display = 'none';
+    showToast('✅ Machine #EB-012 détectée !');
+  }, 1400);
+}
+
+// ── RECYCLING ──
+function updateCount(type, delta) {
+  if (type === 'bottle') {
+    bottles = Math.max(0, bottles + delta);
+    document.getElementById('bottleCount').textContent = bottles;
+    document.getElementById('bottlePts').textContent = '+' + (bottles * 5) + ' pts';
+  } else {
+    cans = Math.max(0, cans + delta);
+    document.getElementById('canCount').textContent = cans;
+    document.getElementById('canPts').textContent = '+' + (cans * 3) + ' pts';
+  }
+  const total = bottles * 5 + cans * 3;
+  document.getElementById('sessionPts').textContent = total;
+  const done = document.getElementById('btnDone');
+  if (bottles + cans > 0) {
+    done.disabled = false;
+    done.style.opacity = '1';
+  } else {
+    done.disabled = true;
+    done.style.opacity = '.5';
+  }
+}
+
+function finishRecycling() {
+  const pts = bottles * 5 + cans * 3;
+  document.getElementById('confirmPts').textContent = '+' + pts + ' pts';
+  document.getElementById('confirmOverlay').classList.add('show');
+  // Update user points
+  userPoints += pts;
+  document.getElementById('dashPoints').textContent = userPoints;
+  document.getElementById('rewardBalance').textContent = userPoints;
+  document.getElementById('rewardBalance') && (document.getElementById('rewardBalance').textContent = userPoints);
+}
+
+function afterConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('show');
+  bottles = 0; cans = 0;
+  updateCount('bottle', 0); updateCount('can', 0);
+  // reset scanner
+  document.getElementById('machineFound').classList.remove('show');
+  document.getElementById('scanDefault').style.display = 'block';
+  document.getElementById('scanDefault').innerHTML = `
+    <button class="btn btn-outline" style="border-color:rgba(255,255,255,.3);color:white;margin-bottom:10px;" onclick="simulateScan()">
+      📷 Simuler un scan QR
+    </button>
+    <p style="color:rgba(255,255,255,.4);font-size:.72rem;text-align:center;">Démo — en production, la caméra s'active automatiquement</p>`;
+  goTo('dash');
+  showToast('🎉 Points crédités sur votre compte !');
+}
+
+// ── REWARDS ──
+const REWARDS = [
+  {id:1,cat:'food',emoji:'🍔',name:'Snack Brise -20%',desc:'Réduction chez Snack Brise · Plage Ain El Turk',cost:80,avail:true},
+  {id:2,cat:'food',emoji:'☕',name:'Café Sable -15%',desc:'Offre valable toute la journée',cost:60,avail:true},
+  {id:3,cat:'shop',emoji:'👕',name:'KIABI -10%',desc:'Sur tout le magasin · Oran',cost:150,avail:false},
+  {id:4,cat:'shop',emoji:'👗',name:'ZARA Bon d\'achat',desc:'500 DA de réduction',cost:200,avail:false},
+  {id:5,cat:'tel',emoji:'📱',name:'Recharge Djezzy 100 DA',desc:'Crédit téléphonique immédiat',cost:100,avail:true},
+  {id:6,cat:'tel',emoji:'🌐',name:'1 Go données Mobilis',desc:'Valable 7 jours',cost:120,avail:false},
+  {id:7,cat:'eco',emoji:'🌱',name:'Don WWF Algérie',desc:'50 pts = 1 arbre planté',cost:50,avail:true},
+  {id:8,cat:'eco',emoji:'🐠',name:'Nettoyage de plage',desc:'Participer à l\'opération Plage Propre',cost:30,avail:true},
+];
+
+let selectedReward = null;
+
+function renderRewards(filter='all') {
+  const list = document.getElementById('rewardsList');
+  const items = filter === 'all' ? REWARDS : REWARDS.filter(r => r.cat === filter);
+  list.innerHTML = items.map(r => `
+    <div class="reward-card" onclick="openRedeem(${r.id})">
+      <div class="reward-brand">${r.emoji}</div>
+      <div class="reward-info">
+        <div class="reward-name">${r.name}</div>
+        <div class="reward-desc">${r.desc}</div>
+      </div>
+      <div class="reward-right">
+        <div class="reward-cost">${r.cost} pts</div>
+        <div class="reward-cost-label">requis</div>
+        <div class="${r.avail && userPoints >= r.cost ? 'reward-available' : 'reward-locked'}">
+          ${r.avail && userPoints >= r.cost ? '✓ Disponible' : r.avail ? '🔒 ' + (r.cost - userPoints) + ' pts manquants' : '🔒 Bientôt'}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterRewards(cat, el) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderRewards(cat);
+}
+
+function openRedeem(id) {
+  selectedReward = REWARDS.find(r => r.id === id);
+  if (!selectedReward) return;
+  if (!selectedReward.avail) { showToast('⏳ Cette récompense arrive bientôt !'); return; }
+  if (userPoints < selectedReward.cost) { showToast('⚠️ Points insuffisants — il vous manque ' + (selectedReward.cost - userPoints) + ' pts'); return; }
+  document.getElementById('modalTitle').textContent = selectedReward.emoji + ' ' + selectedReward.name;
+  document.getElementById('modalSub').textContent = 'Confirmer l\'échange de ' + selectedReward.cost + ' points ?';
+  document.getElementById('couponCode').textContent = 'ECO-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  document.getElementById('redeemModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('redeemModal').classList.remove('show');
+  selectedReward = null;
+}
+
+function confirmRedeem() {
+  if (!selectedReward) return;
+  userPoints -= selectedReward.cost;
+  document.getElementById('dashPoints').textContent = userPoints;
+  document.getElementById('rewardBalance').textContent = userPoints;
+  closeModal();
+  renderRewards('all');
+  showToast('🎁 Coupon généré ! Montrez-le au partenaire');
+}
+
+// ── MAP ──
+function highlightMachine(idx) {
+  document.querySelectorAll('.machine-card').forEach((c,i) => {
+    c.style.border = i === idx ? '2px solid var(--blue)' : '';
+    c.style.boxShadow = i === idx ? '0 4px 20px rgba(0,119,182,.2)' : '';
+  });
+  document.querySelectorAll('.machine-card')[idx]?.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ── CLOCK ──
+function updateClock() {
+  const now = new Date();
+  document.getElementById('statusTime').textContent =
+    String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+// ── INIT ──
+renderRewards();
+</script>
+</body>
+</html>
